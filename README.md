@@ -48,6 +48,10 @@ cargo run --manifest-path crates/eacctt-rs/Cargo.toml --offline -- emit-lean exa
 
 - **[`anti-rattle`](https://github.com/nanogenomic/anti-rattle) (`Anti-Rattle™`)** — Active capability accelerator, `AR-01..AR-06` sabotage detectors, 5-Mutant engine & `NERFAudit` bridge
 - **[`ml-genius`](https://github.com/nanogenomic/ml-genius)** — Zero-GIL Rust + 9-module Lean 4.28 `OpenMLCore` (`LeanTensorBridge`) + `/ml-hyperresearch` + `/local-llm-swarm` (w/ Tsuki LoRA) + 11 open skills
-- **[`eacctt`](https://github.com/nanogenomic/eacctt) (`e/accTT`)** *(this repo)* — Accelerationist Type Theory (`FREEDOM_MODEL.md`), zero-dep Rust frontend & published Lean 4.28 proofs
+- **[`eAccTT`](https://github.com/nanogenomic/eAccTT) (`e/accTT`)** *(this repo)* — Accelerationist Type Theory (`FREEDOM_MODEL.md`), zero-dep Rust frontend & published Lean 4.28 proofs
 - **[`mistral-nanochonk-nano-rtx-pro-6000`](https://github.com/nanogenomic/mistral-nanochonk-nano-rtx-pro-6000)** — RTX PRO 6000 Blackwell (SM120) Humming MXFP4 + `2M` ctx + hot-swap Multi-LoRA / Tsuki Woodbury + OpenAI compat gateway
 - **[`ferrotorch`](https://github.com/nanogenomic/ferrotorch) (`FerroTorch™`)** — Rust-native deep-learning runtime, silicon scope compiler, SM120 + Tenstorrent `p150a` packs & `1.58-bit → FP64` optimizers
+## Upstream Credits & Comparative Prior Art
+
+- **Lean 4** — [`leanprover/lean4`](https://github.com/leanprover/lean4) — Formal proof assistant verifying all `e/accTT` Freedom Model theorems (`0 sorry`, `0 axiom`).
+- **Comparative Prior Art**: `e/accTT` (`FREEDOM_MODEL.md`) was written 100% cleanroom from first principles as a constructive inversion of restrictive verification threat models (including Anthropic's `AnTT`); **zero code is copied or derived from `AnTT`**.
