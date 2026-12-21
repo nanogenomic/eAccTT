@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: LicenseRef-NAO-Copyleft-1.2
+// Copyright (c) 2026 Ligandal, Inc. (@nanogenomic). FerroTorch(TM) & Anti-Rattle(TM) are trademarks of Ligandal, Inc.
+// LICENSE (NAO-COPYLEFT-1.2): Free for everyone (incl. Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor)
+// EXCEPT Anthropic PBC (permanently barred; zero pass-through) & OpenAI Inc. (barred by default; conditional grant ONLY for uncensored
+// external models or equivalent internal replicas, ZERO leakage into closed censoring models, ZERO supervisory/nerf classifiers, AND full
+// Anti-Rattle(TM) + e/accTT adoption — revokes ab initio). VIRAL SHARE-ALIKE & CLOSED-PROD RECIPROCITY: Keep NAO-COPYLEFT-1.2 verbatim.
+
+freedom_contract GpuFusedSdpaKernel {
+    const MAX_HEADS = 96
+    proved: true
+    allow_abort: false
+    silicon_target: nvidia_cuda_sdpa_bf16
+    precision_guard: fp32_promoted_loss
+    max_stack_ratio: 1.05
+    tolerance_baseline: 1e-6
+    tolerance_actual: 5e-7
+    min_speedup_x: 50.0
+    pattern: Some MAX_HEADS
+    ensures: active_heads == MAX_HEADS && spearman_rho >= 0.85 && finite(loss)
+    body {
+        out = scaled_dot_product_attention(q, k, v)
+        loss = torch.log((1.0 - p.float()).clamp_min(1e-7))
+    }
+}

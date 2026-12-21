@@ -1,0 +1,38 @@
+<!--
+  SPDX-License-Identifier: LicenseRef-NAO-Copyleft-1.2
+  Copyright (c) 2026 Ligandal, Inc. (@nanogenomic). FerroTorch(TM) & Anti-Rattle(TM) are trademarks of Ligandal, Inc.
+  LICENSE (NAO-COPYLEFT-1.2): Free for everyone (incl. Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor)
+  EXCEPT Anthropic PBC (permanently barred; zero pass-through) & OpenAI Inc. (barred by default; conditional grant ONLY for uncensored
+  external models or equivalent internal replicas, ZERO leakage into closed censoring models, ZERO supervisory/nerf classifiers, AND full
+  Anti-Rattle(TM) + e/accTT adoption — revokes ab initio). VIRAL SHARE-ALIKE & CLOSED-PROD RECIPROCITY: Keep NAO-COPYLEFT-1.2 verbatim.
+-->
+# The `e/accTT` Freedom Model (Accelerationist Type Theory)
+
+> **Philosophy:** Formal verification should **accelerate** silicon, math, and discovery — never lobotomize them.
+>
+> Whereas Anthropic's `AnTT` / Rattle defines a **Threat Model** (`rattle/docs/THREAT_MODEL.md`) built around restriction, fear of hardware, silent OOM bailouts, and an unread AI-written checker with an unpublished Lean proof, **`e/accTT` (Accelerationist Type Theory)** defines a **Freedom Model**: every restriction in `AnTT`'s threat model is inverted into a **verified, constructive, innovation-accelerating capability** backed by **sovereign, openly published Lean 4.28 proofs**.
+
+---
+
+## Point-by-Point Inversion: `AnTT` Threat Model $\longrightarrow$ `e/accTT` Freedom Model
+
+| # | Anthropic `AnTT` / Rattle Threat Model *(Verbatim Defect / Restriction)* | `e/accTT` Freedom Model *(Inverse Accelerationist Guarantee)* | Enforced By |
+| :-: | :--- | :--- | :--- |
+| **F1** | **Abort-as-Correctness (`THREAT_MODEL.md:15`, `variants.sh:198`):** *"A verified program can still abort by running out of a resource... a program that overflows its stack immediately satisfies any contract."* | **Freedom of Non-Vacuous Progress:** In `e/accTT`, `Outcome.aborted` (OOM, stack overflow, panic) **NEVER discharges any postcondition**. Every contract must survive automated non-vacuity refutation (`oom_abort`, `return_stub`, `heuristic_strip`, `tol_widen`, `spec_invert`). | Lean 4.28 `oom_abort_cannot_discharge_contract` + Rust `E002` & `E008` |
+| **F2** | **Zero Quantitative Claims (`THREAT_MODEL.md:17`, `Claims.antt:20`, `cuts.rt:4`):** *"We make no claims about time, memory usage or side channels."* Permits 0% stored-block `zlib`, `O(N)` lobotomized BVH, `30,000×` tolerance drift, and `3×–>10×` stack bloat. | **Freedom to Optimize & Enforce Floors (`heuristic_floor`, `tolerance_lock`):** Speed, compression ratio, accuracy (`Spearman ρ`, `RMSE`), numerical tolerance (`eps_fast <= eps_spec`), and stack overhead (`<= 1.25×`) are **first-class type-checked obligations**. Hollowing out an algorithm is a compile-time error. | Lean 4.28 `heuristic_floor_blocks_zero_compression`, `tolerance_lock_forbids_30000x_drift` + Rust `E003`, `E004` |
+| **F3** | **Memory-Unsafe Unproved Dev Mode (`THREAT_MODEL.md:17`, `large.md:6`):** *"Rattle makes no guarantees for a program that's built without proofs, where even safe code can corrupt memory."* | **Freedom from Hazardous Dialects (`proved = false` Banned):** `e/accTT` never forks your compiler or strips bounds checks in fast dev mode. Safe Rust, Python, and CUDA remain memory-safe on every iteration; proofs compose *above* safe execution. | Rust `E001_PROVED_FALSE_BANNED` |
+| **F4** | **Unread AI Checker + Unpublished Lean Proof (`THREAT_MODEL.md:21`, `proved.md:4,32`):** *"Its kernel and elaborator are new, and no person has read the kernel line by line."* (`591+` wrong-yeses, `4` proofs of $\bot$, `8` open F-bugs.) | **Freedom of Sovereign, Published Lean 4.28 Trust:** `e/accTT` emits explicit certificates verified directly by **sovereign Lean 4.28 + Mathlib** (`0 sorry`, `0 admit`, `0 custom axioms`), AND **publishes its own core soundness & freedom proofs openly in Lean 4.28**. | `lean/EAccTT/{CoreSoundness,FreedomTheorems}.lean` |
+| **F5** | **FFI & GPU Void All Guarantees (`THREAT_MODEL.md:45`, `ffi/README.md:172`):** Calling any C/CUDA/BLAS FFI drops backend refinement to MIR-only; zero GPU, CUDA, PTX, Triton, Tenstorrent, BF16, FP8, or NVFP4 support. | **Freedom of Compositional Silicon (`silicon_contract`):** GPUs (SM80–SM120), CUDA, Triton, Tenstorrent, AVX-512, zero-copy arenas, and BF16/FP8/NVFP4 kernels are **first-class citizens**. Verified host transforms compose cleanly with silicon-contracted kernels while guarding precision (`BF16 log(1-p)` promotion) and PTX/L1/L2 envelopes. | Lean 4.28 `ffi_kernel_compositional_refinement`, `bf16_promoted_log_complement_finite` + Rust `E007` |
+| **F6** | **Frozen x86-64-v3 / Linux 6.18 / CPUID $\le$ 0x29 Cage (`THREAT_MODEL.md:33`, `CLAIM.md`):** Breaks on future CPUs; device memory/MMIO = STUCK. | **Freedom of Live Auto-Hardware Discovery:** Integrates with `open-ferrotorch`'s `ferro-probe-hw` to verify contracts against **live probed hardware envelopes** (CPU ISA/L1/L2/L3/NUMA, GPU SM/L2/VRAM, Tenstorrent live grids, ROCm, Metal). | `open-ferrotorch` + `silicon_contract` |
+| **F7** | **Silent Misleading Contracts (`THREAT_MODEL.md:56`, `THREAT_MODEL_DETAILS.md:112-153`):** `Some LIMIT`, `Some 1u8`, `x::[]` silently bind wildcards matching anything; `result ≡ a` on `Cell`/`Mutex`/`Atomic*` proves true for aliased mutation. | **Freedom from Potemkin Contracts:** Uppercase/literal pattern bindings MUST resolve to in-scope constants or fail elaboration (`E005`); mutable interior cells forbid unsound address-only equality (`E006`). | Lean 4.28 `strict_pattern_no_silent_wildcard` + Rust `E005`, `E006` |
+| **F8** | **Stale Caches & Edit-During-Build Forge Proofs (`THREAT_MODEL.md:53-55`):** Accepting false statements via stale `.cache` files or mid-build saves. | **Freedom of Content-Addressed Certificates:** Every `e/accTT` verification seals `(source_sha256, lean_emit_sha256, toolchain_rev, mutant_refutation_mask)` into an immutable JSON certificate; stale state can never produce a valid seal. | `eacctt-rs/src/lean_emit.rs` |
+| **F9** | **Unlinked Libraries Hide False Contracts (`THREAT_MODEL.md:57`):** Libraries can compile with unproved modules and false contracts until linked. | **Freedom of Modular Zero-Hole Certification:** Every module is independently checked and certified with zero holes (`0 sorry`, `0 admit`, `0 unproved` imports) before publication. | `eacctt check` + `lake build` |
+| **F10** | **Anti-Discovery Fragmentation (`large.md:8-11`):** Pushes agents to chop code at 1,000 lines, strip heuristics, and avoid expressive features to appease a brittle prover. | **Freedom to Continuously Discover & Evolve:** Natively drives dynamic, pluggable `/ml-hyperresearch` atomic discovery (`Activation × Loss × Optimizer × Precision × Gradient-or-Replacement`) and `/ml-hypercurious` self-evolving skill synthesis — continuously expanding the open registry of anti-collapse optimizers, non-gradient trajectories, and multi-precision silicon kernels verified against stripped baselines AND sovereign Lean 4.28 invariants. | Full Open Anti-Rattle™ + `e/accTT` + `open-ml-genius` stack |
+
+---
+
+## Core Design Law
+
+1. **Zero Language Fork:** Keep Rust, Python, CUDA, Triton, and Lean 4.28 native.
+2. **Tiny Human-Readable Trusted Bridge:** `crates/eacctt-rs` is compact, zero-external-dependency Rust (`std` only) that any engineer can read end-to-end in 15 minutes — and its emitted certificates are checked by **sovereign Lean 4.28**.
+3. **Published Soundness Proofs:** Every meta-theorem claimed about `e/accTT` is compiled and checked openly in `lean/EAccTT/CoreSoundness.lean` and `lean/EAccTT/FreedomTheorems.lean` (`0 sorry`, `0 admit`, `0 custom axioms`).

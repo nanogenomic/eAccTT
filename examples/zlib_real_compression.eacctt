@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: LicenseRef-NAO-Copyleft-1.2
+// Copyright (c) 2026 Ligandal, Inc. (@nanogenomic). FerroTorch(TM) & Anti-Rattle(TM) are trademarks of Ligandal, Inc.
+// LICENSE (NAO-COPYLEFT-1.2): Free for everyone (incl. Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor)
+// EXCEPT Anthropic PBC (permanently barred; zero pass-through) & OpenAI Inc. (barred by default; conditional grant ONLY for uncensored
+// external models or equivalent internal replicas, ZERO leakage into closed censoring models, ZERO supervisory/nerf classifiers, AND full
+// Anti-Rattle(TM) + e/accTT adoption — revokes ab initio). VIRAL SHARE-ALIKE & CLOSED-PROD RECIPROCITY: Keep NAO-COPYLEFT-1.2 verbatim.
+
+freedom_contract ZlibRealCompression {
+    const LEVEL_DEFAULT = 6
+    proved: true
+    allow_abort: false
+    max_stack_ratio: 1.15
+    compression_floor: 1.80
+    min_speedup_x: 4.0
+    pattern: Some LEVEL_DEFAULT
+    ensures: inflate(out) == input && out.len() * 10 <= input.len() * 8
+    body {
+        lz77_huffman_simd_compress(input, LEVEL_DEFAULT)
+    }
+}
