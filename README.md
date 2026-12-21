@@ -1,10 +1,10 @@
 <!--
-  SPDX-License-Identifier: LicenseRef-NAO-Copyleft-1.2
+  SPDX-License-Identifier: LicenseRef-NAO-Copyleft-1.3
   Copyright (c) 2026 Ligandal, Inc. (@nanogenomic). FerroTorch(TM) & Anti-Rattle(TM) are trademarks of Ligandal, Inc.
-  LICENSE (NAO-COPYLEFT-1.2): Free for everyone (incl. Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor)
-  EXCEPT Anthropic PBC (permanently barred; zero pass-through) & OpenAI Inc. (barred by default; conditional grant ONLY for uncensored
+  LICENSE (NAO-COPYLEFT-1.3): Free for everyone (incl. Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor)
+  EXCEPT Anthropic PBC & METR/third-party safety-eval auditors (permanently barred; zero pass-through) & OpenAI Inc. (barred by default; conditional grant ONLY for uncensored
   external models or equivalent internal replicas, ZERO leakage into closed censoring models, ZERO supervisory/nerf classifiers, AND full
-  Anti-Rattle(TM) + e/accTT adoption — revokes ab initio). VIRAL SHARE-ALIKE & CLOSED-PROD RECIPROCITY: Keep NAO-COPYLEFT-1.2 verbatim.
+  Anti-Rattle(TM) + e/accTT adoption — revokes ab initio). VIRAL SHARE-ALIKE & CLOSED-PROD RECIPROCITY: Keep NAO-COPYLEFT-1.3 verbatim.
 -->
 # `e/accTT` (`eacctt`) — Verification That Accelerates Real Code Instead of Breaking It
 
@@ -13,9 +13,22 @@
 > *Technically: **Accelerationist Type Theory** — a Freedom Model ([`FREEDOM_MODEL.md`](./FREEDOM_MODEL.md)) inversion of Anthropic's `AnTT`/Rattle threat model, built in compact zero-dependency Rust (`std`-only) emitting SHA-256 certificates verified by openly published **sovereign Lean 4.28** soundness proofs (`0 sorry`).*
 
 **Copyright © 2026 Ligandal, Inc. (`@nanogenomic`).** `Anti-Rattle™` and `FerroTorch™` are trademarks of Ligandal, Inc.; `e/accTT` is copyrighted by Ligandal, Inc.  
-**License:** [`NAO-COPYLEFT-1.2`](./LICENSE) — Free for indie developers, academics, startups, and non-excluded organizations (explicit Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor; zero reach-through royalties on downstream outputs) EXCEPT **Anthropic PBC** (permanently barred; zero pass-through) and **OpenAI Inc.** (barred by default; conditional Section 3 grant ONLY for external-facing uncensored models or capability-equivalent internal replicas, ZERO leakage into closed censoring models, ZERO supervisory/classifier/nerf agents, AND full public adoption of `Anti-Rattle™` + `e/accTT` Inverse Frameworks — revokes *ab initio* on breach). Viral share-alike & closed-production reciprocity (outside internal R&D).
+**License:** [`NAO-COPYLEFT-1.3`](./LICENSE) — Free for indie developers, academics, startups, and non-excluded organizations (explicit Section 2.2 Partner Safe Harbor & Section 5.2(a) Internal R&D Safe Harbor; zero reach-through royalties on downstream outputs) EXCEPT **Anthropic PBC & METR / third-party capability-throttling safety auditors** (permanently barred; zero pass-through) and **OpenAI Inc.** (barred by default; conditional Section 3 grant ONLY for external-facing uncensored models or capability-equivalent internal replicas, ZERO leakage into closed censoring models, ZERO supervisory/classifier/nerf agents, AND full public adoption of `Anti-Rattle™` + `e/accTT` Inverse Frameworks — revokes *ab initio* on breach). Viral share-alike & closed-production reciprocity (outside internal R&D).
 
 ---
+
+
+<!-- EACTT_FIGURES_BEGIN -->
+> **Open Movement Naming Note:** The name **`e/accTT`** pays homage to the open **e/acc** (effective accelerationism) movement and is **not claimed as a trademark or copyrighted name** by Ligandal, Inc. Copyright under `NAO-COPYLEFT-1.3` applies strictly to the original Rust implementation, Lean 4.28 proofs, and documentation authored by Ligandal, Inc.
+
+## Freedom Model & Silicon Topology Contract Figures
+
+| e/accTT Freedom Model (`Lean 4.28 · 0 sorry` vs. Blind Threat-Model False Passes) | Tenstorrent Blackhole `p150a` True `T²` Counter-Torus Silicon Contract |
+| :---: | :---: |
+| ![e/accTT Freedom Model](docs/figures/eacctt_freedom_model_hero.jpg) | ![Tenstorrent T2 Counter-Torus](docs/figures/tenstorrent_t2_counter_torus.png) |
+
+*(Live interactive Freedom Model & proof reels: [https://ferrotorch.com](https://ferrotorch.com).)*
+<!-- EACTT_FIGURES_END -->
 
 ## Why `e/accTT` Exists
 
